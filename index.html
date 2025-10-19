@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tailor Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Tailor Management System</h1>
+
+  <!-- Search -->
+  <input type="text" id="searchCustomer" placeholder="Search Customer" oninput="searchCustomer()">
+
+  <div class="form">
+    <input type="text" id="customerName" placeholder="Customer Name">
+    <input type="text" id="phone" placeholder="Phone Number (Optional)">
+
+    <div id="itemsSection">
+      <input type="text" id="itemInput" placeholder="Item Name">
+      <input type="number" id="itemQty" placeholder="Quantity" min="1">
+      <input type="number" id="itemPrice" placeholder="Price per Item" min="0">
+      <button type="button" onclick="addItem()">Add Item</button>
+    </div>
+
+    <ul id="itemsList"></ul>
+    <p><strong>Total Amount: ₹<span id="currentTotal">0</span></strong></p>
+
+    <input type="date" id="deliveryDate">
+    <select id="status">
+      <option value="Pending">Pending</option>
+      <option value="Completed">Completed</option>
+    </select>
+    <input type="number" id="amount" placeholder="Total Amount" readonly>
+    <input type="number" id="paid" placeholder="Paid">
+    <button type="button" onclick="addCustomer()">Add Customer</button>
+  </div>
+
+  <table id="customerTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Total</th>
+        <th>Paid</th>
+        <th>Balance</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="script.js"></script>
+</body>
+</html>
